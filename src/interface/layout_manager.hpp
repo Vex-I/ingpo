@@ -79,11 +79,17 @@ class LayoutManager {
         Rect bounds;
 
         // Build the subtree for slots[begin, end).
-        std::unique_ptr<SlotNode> buildFixed(
+        std::unique_ptr<SlotNode> build(
                 std::size_t begin,
                 std::size_t end,
                 SplitDirection direction
         );
+
+        // The predetermined layout. Edit this to rearrange the panes.
+        std::unique_ptr<SlotNode> buildFixed();
+
+        // Leaf for the widget with this title, or null if there is none.
+        std::unique_ptr<SlotNode> pane(const std::string& title);
 
         // Rebuild the tree after the slots or the mode changed.
         void rebuild();

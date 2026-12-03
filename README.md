@@ -16,7 +16,7 @@ as I want to keep it purely for writing.
 
 ## Setup 
 
-Easiest wway to do it is to download the prebuilt binary file on the releases
+Easiest way to do it is to download the prebuilt binary file on the releases
 page and run it from there. To compile, ensure you have `ncurses v6.6` or above,
 and compile the program using `cmake`.
 ## Usage

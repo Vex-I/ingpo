@@ -12,5 +12,5 @@ void Placeholder::handleInput(int) {}
 void Placeholder::update() {}
 
 void Placeholder::draw(WINDOW* window) {
-    mvwaddnstr(window, 0, 0, "Not implemented yet", getmaxx(window));
+    mvwaddnstr(window, 0, 0, "Not implemented", getmaxx(window));
 }

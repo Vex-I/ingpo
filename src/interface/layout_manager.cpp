@@ -28,7 +28,65 @@ void WidgetSlot::destroyWindows() {
     window = nullptr;
 }
 
-std::unique_ptr<SlotNode> LayoutManager::buildFixed(
+static std::unique_ptr<SlotNode> split(
+        SplitDirection direction,
+        float ratio,
+        std::unique_ptr<SlotNode> first,
+        std::unique_ptr<SlotNode> second
+) {
+    // A missing pane gives its space to the other side
+    if (!first) return second;
+    if (!second) return first;
+
+    auto node = std::make_unique<SlotNode>();
+    node->isLeaf = false;
+    node->direction = direction;
+    node->ratio = ratio;
+    node->first = std::move(first);
+    node->second = std::move(second);
+    return node;
+}
+
+// Side by side. `ratio` is the share of the width given to `left`.
+static std::unique_ptr<SlotNode> row(
+        float ratio,
+        std::unique_ptr<SlotNode> left,
+        std::unique_ptr<SlotNode> right
+) {
+    return split(SplitDirection::Horizontal, ratio, std::move(left), std::move(right));
+}
+
+// Stacked. `ratio` is the share of the height given to `top`.
+static std::unique_ptr<SlotNode> column(
+        float ratio,
+        std::unique_ptr<SlotNode> top,
+        std::unique_ptr<SlotNode> bottom
+) {
+    return split(SplitDirection::Vertical, ratio, std::move(top), std::move(bottom));
+}
+
+std::unique_ptr<SlotNode> LayoutManager::pane(const std::string& title) {
+    for (auto& slot : slots) {
+        if (slot->widget->title() != title) continue;
+
+        auto node = std::make_unique<SlotNode>();
+        node->slot = slot.get();
+        return node;
+    }
+    return nullptr;
+}
+
+std::unique_ptr<SlotNode> LayoutManager::buildFixed() {
+    return column(0.4f,
+        row(0.3f, // fits a 6 week month in an 80x24 terminal
+            pane("Calendar"),
+            pane("Notes")),
+        row(0.55f,
+            pane("Todo"),
+            pane("Commits")));
+}
+
+std::unique_ptr<SlotNode> LayoutManager::build(
         std::size_t begin,
         std::size_t end,
         SplitDirection direction
@@ -40,23 +98,29 @@ std::unique_ptr<SlotNode> LayoutManager::buildFixed(
         return node;
     }
 
-    bool horizontal = direction == SplitDirection::Horizontal;
-    SplitDirection next = horizontal ? SplitDirection::Vertical : SplitDirection::Horizontal;
-    std::size_t middle = begin + (end - begin + 1) / 2;
+    switch (layout) { 
+        case Mode::Fixed:
+                return buildFixed();
+            break;
+        default:
+            bool horizontal = direction == SplitDirection::Horizontal;
+            SplitDirection next = horizontal ? SplitDirection::Vertical : SplitDirection::Horizontal;
+            std::size_t middle = begin + (end - begin + 1) / 2;
 
-    node->isLeaf = false;
-    node->direction = direction;
-    // Arbitrary, but 0.55 fits a 6 week month in an 80x24 terminal
-    node->ratio = horizontal ? 0.4f : 0.55f;
-    node->first = buildFixed(begin, middle, next);
-    node->second = buildFixed(middle, end, next);
-    return node;
+            node->isLeaf = false;
+            node->direction = direction;
+            // Arbitrary, but 0.55 fits a 6 week month in an 80x24 terminal
+            node->ratio = horizontal ? 0.2f : 0.40f;
+            node->first = build(begin, middle, next);
+            node->second = build(middle, end, next);
+            return node;
+    }
 }
 
 void LayoutManager::rebuild() {
     root.reset();
     if (!slots.empty()) {
-        root = buildFixed(0, slots.size(), SplitDirection::Horizontal);
+        root = build(0, slots.size(), SplitDirection::Horizontal);
     }
     updateLayout(bounds);
 }
@@ -99,9 +163,12 @@ void LayoutManager::updateWindow(WidgetSlot& slot) {
 
 void LayoutManager::updateLayout(Rect newBounds) {
     bounds = newBounds;
-    if (!root) return;
 
-    calculateRect(*root, bounds);
+    // Slots the layout doesn't mention keep an empty rect, so they stay hidden
+    for (auto& slot : slots) {
+        slot->rect = {};
+    }
+    if (root) calculateRect(*root, bounds);
     for (auto& slot : slots) {
         updateWindow(*slot);
     }
