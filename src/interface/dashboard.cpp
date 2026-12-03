@@ -2,6 +2,7 @@
 #include "widgets/calendar.hpp"
 #include "widgets/notes.hpp"
 #include "widgets/placeholder.hpp"
+#include "widgets/todo.hpp"
 #include <clocale>
 #include <cstdio>
 #include <unistd.h>
@@ -49,11 +50,12 @@ void Dashboard::initialize() {
         start_color();
         use_default_colors();
         init_pair(1, COLOR_GREEN, -1); // today, and the focused pane
+        init_pair(2, COLOR_RED, -1);   // overdue tasks
     }
 
     addWidget(std::make_unique<Calendar>());
-    addWidget(std::make_unique<Placeholder>("Todo"));
     addWidget(std::make_unique<Notes>());
+    addWidget(std::make_unique<Todo>());
     addWidget(std::make_unique<Placeholder>("Commits"));
     layout.setMode(Mode::Fixed);
 

@@ -17,8 +17,11 @@ as I want to keep it purely for writing.
 ## Setup 
 
 Easiest way to do it is to download the prebuilt binary file on the releases
-page and run it from there. To compile, ensure you have `ncurses v6.6` or above,
-and compile the program using `cmake`.
+page and run it from there. To compile, ensure you have `ncurses v6.6` or above
+and `nlohmann-json` (`sudo apt install nlohmann-json3-dev` on Debian), and
+compile the program using `cmake`. The Todo pane shows your tasks if
+[Taskwarrior](https://taskwarrior.org) is installed.
+
 ## Usage
 See [usage](docs/usage.md) for complete reference.
 

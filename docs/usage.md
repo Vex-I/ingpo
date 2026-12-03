@@ -31,3 +31,17 @@ Both folders are created on startup. Hidden files and subfolders are skipped.
 | `d` | Delete the selected note: `y` confirms, any other key cancels |
 
 A new note gets `.md` added to its name if the name has no dot.
+
+## Todo
+Shows your pending [Taskwarrior](https://taskwarrior.org) tasks, most urgent
+first. It is view only: use the `task` command to change them. The list refreshes
+every 10 seconds.
+
+Columns: urgency, priority (or `>` if started), description, project, due date.
+Overdue tasks are red. Narrow panes hide the project, then the due date.
+
+| Key | Action |
+| --- | --- |
+| `j` / `k` or down / up | Move down / up |
+| `PageDown` / `PageUp` | Move by a page |
+| `g` / `G` or `Home` / `End` | Go to the first / last task |

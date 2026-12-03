@@ -78,12 +78,14 @@ std::unique_ptr<SlotNode> LayoutManager::pane(const std::string& title) {
 
 std::unique_ptr<SlotNode> LayoutManager::buildFixed() {
     return column(0.4f,
-        row(0.3f, // fits a 6 week month in an 80x24 terminal
+        row(0.3f, 
             pane("Calendar"),
-            pane("Notes")),
-        row(0.55f,
-            pane("Todo"),
-            pane("Commits")));
+                row(0.5f,
+                    pane("Notes"),
+                    pane("Todo")
+                )
+        ),
+            pane("Commits"));
 }
 
 std::unique_ptr<SlotNode> LayoutManager::build(

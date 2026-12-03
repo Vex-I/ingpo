@@ -7,15 +7,20 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CURSES_NEED_NCURSES TRUE)
 set(CURSES_NEED_WIDE TRUE)
 find_package(Curses REQUIRED)
+find_package(nlohmann_json REQUIRED)
 
 add_executable(${PROJECT_NAME} 
     src/main.cpp
+    src/process.cpp
+    src/taskwarrior.cpp
     src/interface/dashboard.cpp
     src/interface/editor.cpp
     src/interface/layout_manager.cpp
+    src/interface/text.cpp
     src/interface/widgets/calendar.cpp
     src/interface/widgets/notes.cpp
-    src/interface/widgets/placeholder.cpp)
+    src/interface/widgets/placeholder.cpp
+    src/interface/widgets/todo.cpp)
 
 target_include_directories(${PROJECT_NAME} PRIVATE include ${CURSES_INCLUDE_DIRS})
-target_link_libraries(${PROJECT_NAME} PRIVATE ${CURSES_LIBRARIES})
+target_link_libraries(${PROJECT_NAME} PRIVATE ${CURSES_LIBRARIES} nlohmann_json::nlohmann_json)
