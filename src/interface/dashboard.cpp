@@ -1,22 +1,161 @@
 #include "dashboard.hpp"
+#include "widgets/calendar.hpp"
+#include "widgets/placeholder.hpp"
+#include <clocale>
+#include <cstdio>
+#include <unistd.h>
+#include <utility>
 
+namespace {
 
-void Dashboard::updateWidgets() {
+const int TICK_MS = 1000;
+const int KEY_PREFIX = 'w' & 0x1f; // Ctrl-W
 
 }
 
-void Dashboard::addWidgets(Widget* widget) {
-    widgets.push_back(widget);
-}
-
-void Dashboard::drawWidgets() {
-    for (Widget* widget : widgets) {
-        widget.draw();
+int Dashboard::run() {
+    if (!isatty(STDIN_FILENO) || !isatty(STDOUT_FILENO)) {
+        std::fputs("ingpo has to be run in a terminal\n", stderr);
+        return 1;
     }
+
+    initialize();
+
+    running = true;
+    while (running) {
+        updateWidgets();
+        drawWidgets();
+
+        int key = getch(); // waits up to TICK_MS, then returns ERR
+        if (key != ERR) handleKey(key);
+    }
+
+    shutdown();
+    return 0;
 }
 
 void Dashboard::initialize() {
-    Widget* widget;
-    widget = new Calendar();
-    addWidgets(widget);    
+    std::setlocale(LC_ALL, "");
+    initscr();
+    cbreak();
+    noecho();
+    keypad(stdscr, TRUE);
+    curs_set(0);
+    timeout(TICK_MS);
+
+    if (has_colors()) {
+        start_color();
+        use_default_colors();
+        init_pair(1, COLOR_GREEN, -1); // today, and the focused pane
+    }
+
+    addWidget(std::make_unique<Calendar>());
+    addWidget(std::make_unique<Placeholder>("Todo"));
+    addWidget(std::make_unique<Placeholder>("Notes"));
+    addWidget(std::make_unique<Placeholder>("Commits"));
+    layout.setMode(Mode::Fixed);
+
+    resize();
+}
+
+void Dashboard::shutdown() {
+    layout.clear();
+    endwin();
+}
+
+void Dashboard::addWidget(std::unique_ptr<Widget> widget) {
+    layout.createSlot(std::move(widget));
+}
+
+void Dashboard::resize() {
+    // Last row is for the key hints
+    layout.updateLayout({0, 0, COLS, LINES - 1});
+
+    erase();
+    mvaddnstr(LINES - 1, 0, "Tab: next pane  ^W hjkl: move focus  q: quit", COLS - 1);
+    wnoutrefresh(stdscr);
+
+    // Don't leave focus on a pane that no longer fits
+    if (focused < layout.size() && !layout.getSlot(focused).window) cycleFocus(1);
+}
+
+void Dashboard::handleKey(int key) {
+    if (key == KEY_RESIZE) {
+        resize();
+        return;
+    }
+
+    if (awaitingCommand) {
+        awaitingCommand = false;
+        handleCommand(key);
+        return;
+    }
+
+    switch (key) {
+        case KEY_PREFIX: awaitingCommand = true; break;
+        case '\t':       cycleFocus(1); break;
+        case KEY_BTAB:   cycleFocus(-1); break;
+        case 'q':        running = false; break;
+        default:
+            if (focused < layout.size()) {
+                layout.getSlot(focused).widget->handleInput(key);
+            }
+    }
+}
+
+void Dashboard::handleCommand(int key) {
+    switch (key) {
+        case 'h': case KEY_LEFT:
+            focused = layout.neighbor(focused, Direction::Left);
+            break;
+        case 'j': case KEY_DOWN:
+            focused = layout.neighbor(focused, Direction::Down);
+            break;
+        case 'k': case KEY_UP:
+            focused = layout.neighbor(focused, Direction::Up);
+            break;
+        case 'l': case KEY_RIGHT:
+            focused = layout.neighbor(focused, Direction::Right);
+            break;
+    }
+}
+
+void Dashboard::cycleFocus(int step) {
+    std::size_t count = layout.size();
+    std::size_t next = focused;
+
+    // Skip panes that are too small to show
+    for (std::size_t tried = 0; tried < count; ++tried) {
+        next = (next + count + step) % count;
+        if (layout.getSlot(next).window) {
+            focused = next;
+            return;
+        }
+    }
+}
+
+void Dashboard::updateWidgets() {
+    for (std::size_t i = 0; i < layout.size(); ++i) {
+        layout.getSlot(i).widget->update();
+    }
+}
+
+void Dashboard::drawWidgets() {
+    for (std::size_t i = 0; i < layout.size(); ++i) {
+        WidgetSlot& slot = layout.getSlot(i);
+        if (!slot.window) continue;
+
+        int attributes = i == focused ? (COLOR_PAIR(1) | A_BOLD) : A_NORMAL;
+
+        werase(slot.window);
+        wattron(slot.window, attributes);
+        box(slot.window, 0, 0);
+        std::string title = " " + slot.widget->title() + " ";
+        mvwaddnstr(slot.window, 0, 1, title.c_str(), getmaxx(slot.window) - 2);
+        wattroff(slot.window, attributes);
+
+        slot.widget->draw(slot.content);
+        wnoutrefresh(slot.window);
+    }
+    doupdate();
 }

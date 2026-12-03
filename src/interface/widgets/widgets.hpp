@@ -1,8 +1,20 @@
+#pragma once
+
 #include <ncurses.h>
+#include <string>
 
 class Widget {
     public:
-        void handleInput(char c);
-        void update();
-        void draw(WINDOW* window);
+        virtual ~Widget() = default;
+
+        virtual std::string title() const = 0;
+
+        // Receives curses key codes, so special keys (KEY_UP, ...) work too.
+        virtual void handleInput(int key) = 0;
+
+        virtual void update() = 0;
+
+        // `window` is the area inside the pane border. It is already cleared,
+        // and the dashboard refreshes it, so just draw.
+        virtual void draw(WINDOW* window) = 0;
 };

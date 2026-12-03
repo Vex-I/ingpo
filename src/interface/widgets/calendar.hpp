@@ -1,3 +1,5 @@
+#pragma once
+
 #include "widgets.hpp"
 
 class Calendar : public Widget {
@@ -10,7 +12,8 @@ class Calendar : public Widget {
         void prevYear();
     public:
         Calendar();
-        void handleInput(char c);
-        void update();
-        void draw(WINDOW* window);
+        std::string title() const override;
+        void handleInput(int key) override;
+        void update() override;
+        void draw(WINDOW* window) override;
 };

@@ -33,52 +33,58 @@ int getStartDayOfWeek(int year, int month) {
 
 void drawCalendar(int year, int month, int todayY, int todayM, int todayD, WINDOW* window) {
     int cols = getmaxx(window);
-    int rows = getmaxy(window);
+    const std::string labelString = "Su Mo Tu We Th Fr Sa";
+    int labelWidth = static_cast<int>(labelString.length());
 
-    wnoutrefresh(window);
+    if (cols < labelWidth) {
+        mvwaddnstr(window, 0, 0, "Too narrow", cols);
+        return;
+    }
+    int left = (cols - labelWidth) / 2;
 
     const std::vector<std::string> monthNames = {
         "January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"
     };
 
-    std::string monthName = monthNames[month - 1] + std::to_string(year);
+    std::string monthName = monthNames[month - 1] + " " + std::to_string(year);
 
-    attron(A_BOLD);
-    mvwprintw(window, 1, (cols / 2) - (monthName.length() / 2), "%s", monthName.c_str());
-    attroff(A_BOLD);
+    wattron(window, A_BOLD);
+    mvwprintw(window, 0, (cols - static_cast<int>(monthName.length())) / 2, "%s", monthName.c_str());
+    wattroff(window, A_BOLD);
 
-    std::string labelString = "Su Mo Tu We Th Fr Sa";
-    mvwprintw(window, 3, (cols / 2 ) - (labelString.length() / 2), "%s", labelString.c_str());
-    mvwhline(window, 4, (cols / 2) - (labelString.length() / 2), ACS_HLINE, labelString.length());
+    mvwprintw(window, 2, left, "%s", labelString.c_str());
+    mvwhline(window, 3, left, ACS_HLINE, labelWidth);
 
     int startDay = getStartDayOfWeek(year, month);
     int totalDays = getDaysInMonth(month, year);
 
-    int row = 5;
-    int col = (cols / 2) - (labelString.length() / 2) + (startDay * 3);
+    int row = 4;
+    int col = left + (startDay * 3);
 
     for (int day = 1; day <= totalDays; ++day) {
         bool isToday = (year == todayY && month == todayM && day == todayD);
 
         if (isToday) {
-            attron(COLOR_PAIR(1) | A_BOLD);
+            wattron(window, COLOR_PAIR(1) | A_BOLD);
         }
 
         mvwprintw(window, row, col, "%2d", day);
 
         if (isToday) {
-            attroff(COLOR_PAIR(1) | A_BOLD);
+            wattroff(window, COLOR_PAIR(1) | A_BOLD);
         }
 
         col += 3;
         if ((startDay + day) % 7 == 0) {
             row++;
-            col = 2;
+            col = left;
         }
     }
+}
 
-    doupdate();
+std::string Calendar::title() const {
+    return "Calendar";
 }
 
 void Calendar::draw(WINDOW* window) {
@@ -121,8 +127,8 @@ void Calendar::prevYear() {
    currentY--; 
 }
 
-void Calendar::handleInput(char c) {
-    switch(c) {
+void Calendar::handleInput(int key) {
+    switch(key) {
         case 'l':
             Calendar::nextMonth();
             break;
