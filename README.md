@@ -1,7 +1,7 @@
 # Ingpo - A Personal Information Dashboard TUI
 
 Ingpo is a personal information dashboard that runs in your terminal, showing
-you your notes, todo's, calendar, and recent commits. An alternative to note
+you your notes, todo list, calendar, recent commits, . An alternative to note
 management setup such as neovim. Inspired by `wtfutil/wtf`, but with a `ncurses`
 backend.
 
@@ -34,5 +34,6 @@ You might want to install it properly on your user (I'll make the script later.)
     - [ ] Events
     - [ ] Uptime
     - [ ] Github commits
-    - [ ] Github Status
+    - [ ] Github repo status
+    - [ ] Timer
 - [ ] Google Calendar Integration

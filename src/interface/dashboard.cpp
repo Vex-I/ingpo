@@ -1,5 +1,6 @@
 #include "dashboard.hpp"
 #include "widgets/calendar.hpp"
+#include "widgets/notes.hpp"
 #include "widgets/placeholder.hpp"
 #include <clocale>
 #include <cstdio>
@@ -40,6 +41,7 @@ void Dashboard::initialize() {
     cbreak();
     noecho();
     keypad(stdscr, TRUE);
+    set_escdelay(25); // ms. The default makes Esc feel slow
     curs_set(0);
     timeout(TICK_MS);
 
@@ -51,7 +53,7 @@ void Dashboard::initialize() {
 
     addWidget(std::make_unique<Calendar>());
     addWidget(std::make_unique<Placeholder>("Todo"));
-    addWidget(std::make_unique<Placeholder>("Notes"));
+    addWidget(std::make_unique<Notes>());
     addWidget(std::make_unique<Placeholder>("Commits"));
     layout.setMode(Mode::Fixed);
 
@@ -82,6 +84,11 @@ void Dashboard::resize() {
 void Dashboard::handleKey(int key) {
     if (key == KEY_RESIZE) {
         resize();
+        return;
+    }
+
+    if (focused < layout.size() && layout.getSlot(focused).widget->capturesInput()) {
+        layout.getSlot(focused).widget->handleInput(key);
         return;
     }
 

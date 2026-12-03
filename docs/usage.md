@@ -14,3 +14,20 @@ Every other key goes to the focused pane.
 | --- | --- |
 | `h` / `l` | Previous / next month |
 | `H` / `L` | Previous / next year |
+
+## Notes
+Each file in `~/.ingpo/notes/active` and `~/.ingpo/notes/archive` is a note.
+Both folders are created on startup. Hidden files and subfolders are skipped.
+
+| Key | Action |
+| --- | --- |
+| `h` / `l` or left / right | Switch to the active / archive tab |
+| `j` / `k` or down / up | Move down / up |
+| `PageDown` / `PageUp` | Move by a page |
+| `g` / `G` or `Home` / `End` | Go to the first / last note |
+| `Enter` | Open the note in `$VISUAL`, or `$EDITOR`, or `vi` |
+| `n` | Create a note in the current tab: type a name, then `Enter` (`Esc` cancels) |
+| `m` | Move the selected note to the other tab |
+| `d` | Delete the selected note: `y` confirms, any other key cancels |
+
+A new note gets `.md` added to its name if the name has no dot.

@@ -11,8 +11,10 @@ find_package(Curses REQUIRED)
 add_executable(${PROJECT_NAME} 
     src/main.cpp
     src/interface/dashboard.cpp
+    src/interface/editor.cpp
     src/interface/layout_manager.cpp
     src/interface/widgets/calendar.cpp
+    src/interface/widgets/notes.cpp
     src/interface/widgets/placeholder.cpp)
 
 target_include_directories(${PROJECT_NAME} PRIVATE include ${CURSES_INCLUDE_DIRS})

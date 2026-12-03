@@ -12,6 +12,10 @@ class Widget {
         // Receives curses key codes, so special keys (KEY_UP, ...) work too.
         virtual void handleInput(int key) = 0;
 
+        // While true, every key goes to handleInput(), even q and Tab. For
+        // widgets where the user is typing text.
+        virtual bool capturesInput() const { return false; }
+
         virtual void update() = 0;
 
         // `window` is the area inside the pane border. It is already cleared,
