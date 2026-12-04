@@ -10,6 +10,8 @@
 Every other key goes to the focused pane.
 
 ## Calendar
+Shows as many months as fit in the pane, up to 12, starting with the chosen one.
+
 | Key | Action |
 | --- | --- |
 | `h` / `l` | Previous / next month |

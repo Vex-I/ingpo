@@ -12,6 +12,8 @@ namespace {
 
 const int TICK_MS = 1000;
 const int KEY_PREFIX = 'w' & 0x1f; // Ctrl-W
+const int MIN_COLS = 150;
+const int MIN_ROWS = 44;
 
 }
 
@@ -72,11 +74,14 @@ void Dashboard::addWidget(std::unique_ptr<Widget> widget) {
 }
 
 void Dashboard::resize() {
-    // Last row is for the key hints
-    layout.updateLayout({0, 0, COLS, LINES - 1});
-
     erase();
-    mvaddnstr(LINES - 1, 0, "Tab: next pane  ^W hjkl: move focus  q: quit", COLS - 1);
+    if(COLS < MIN_COLS || LINES < MIN_ROWS) {
+        mvaddnstr(0, 0, "Terminal to small", COLS - 1);
+        layout.updateLayout({0, 0, 0, 0});
+    } else {
+        layout.updateLayout({0, 0, COLS, LINES});
+    }
+
     wnoutrefresh(stdscr);
 
     // Don't leave focus on a pane that no longer fits

@@ -77,8 +77,8 @@ std::unique_ptr<SlotNode> LayoutManager::pane(const std::string& title) {
 }
 
 std::unique_ptr<SlotNode> LayoutManager::buildFixed() {
-    return column(0.4f,
-        row(0.3f, 
+    return column(0.45f,
+        row(0.35f, 
             pane("Calendar"),
                 row(0.5f,
                     pane("Notes"),

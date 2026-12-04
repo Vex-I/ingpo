@@ -1,8 +1,18 @@
 #include "calendar.hpp"
+#include <algorithm>
 #include <vector>
 #include <string>
 #include <ctime>
 
+namespace {
+
+const int MONTH_WIDTH = 21;  // Su Mo Tu We Th Fr Sa
+const int MONTH_HEIGHT = 10; // title, blank, labels, line, and up to 6 weeks
+const int GAP_X = 3;
+const int GAP_Y = 1;
+const int MAX_MONTHS = 12;
+
+}
 
 Calendar::Calendar() {
     std::time_t now = std::time(nullptr);
@@ -31,16 +41,8 @@ int getStartDayOfWeek(int year, int month) {
     return (year + year / 4 - year / 100 + year / 400 + t[month - 1] + 1) % 7;
 }
 
-void drawCalendar(int year, int month, int todayY, int todayM, int todayD, WINDOW* window) {
-    int cols = getmaxx(window);
+void drawMonth(int year, int month, int todayY, int todayM, int todayD, int top, int left, WINDOW* window) {
     const std::string labelString = "Su Mo Tu We Th Fr Sa";
-    int labelWidth = static_cast<int>(labelString.length());
-
-    if (cols < labelWidth) {
-        mvwaddnstr(window, 0, 0, "Too narrow", cols);
-        return;
-    }
-    int left = (cols - labelWidth) / 2;
 
     const std::vector<std::string> monthNames = {
         "January", "February", "March", "April", "May", "June",
@@ -50,16 +52,16 @@ void drawCalendar(int year, int month, int todayY, int todayM, int todayD, WINDO
     std::string monthName = monthNames[month - 1] + " " + std::to_string(year);
 
     wattron(window, A_BOLD);
-    mvwprintw(window, 0, (cols - static_cast<int>(monthName.length())) / 2, "%s", monthName.c_str());
+    mvwprintw(window, top, left + (MONTH_WIDTH - static_cast<int>(monthName.length())) / 2, "%s", monthName.c_str());
     wattroff(window, A_BOLD);
 
-    mvwprintw(window, 2, left, "%s", labelString.c_str());
-    mvwhline(window, 3, left, ACS_HLINE, labelWidth);
+    mvwprintw(window, top + 2, left, "%s", labelString.c_str());
+    mvwhline(window, top + 3, left, ACS_HLINE, MONTH_WIDTH);
 
     int startDay = getStartDayOfWeek(year, month);
     int totalDays = getDaysInMonth(month, year);
 
-    int row = 4;
+    int row = top + 4;
     int col = left + (startDay * 3);
 
     for (int day = 1; day <= totalDays; ++day) {
@@ -95,7 +97,32 @@ void Calendar::draw(WINDOW* window) {
     int todayM = localTime->tm_mon + 1;
     int todayD = localTime->tm_mday;
 
-    drawCalendar(currentY, currentM, todayY, todayM, todayD, window);
+    int cols = getmaxx(window);
+    int rows = getmaxy(window);
+
+    if (cols < MONTH_WIDTH) {
+        mvwaddnstr(window, 0, 0, "Too narrow", cols);
+        return;
+    }
+
+    // As many months as fit, but always at least one. If even one is too tall,
+    // its last weeks are cut off.
+    int across = std::min((cols + GAP_X) / (MONTH_WIDTH + GAP_X), MAX_MONTHS);
+    int down = std::clamp((rows + GAP_Y) / (MONTH_HEIGHT + GAP_Y), 1, MAX_MONTHS / across);
+
+    int totalWidth = across * (MONTH_WIDTH + GAP_X) - GAP_X;
+    int totalHeight = down * (MONTH_HEIGHT + GAP_Y) - GAP_Y;
+    int left = (cols - totalWidth) / 2;
+    int top = std::max(0, (rows - totalHeight) / 2);
+
+    for (int i = 0; i < across * down; ++i) {
+        int monthIndex = currentM - 1 + i;
+        drawMonth(currentY + monthIndex / 12, monthIndex % 12 + 1,
+                  todayY, todayM, todayD,
+                  top + (i / across) * (MONTH_HEIGHT + GAP_Y),
+                  left + (i % across) * (MONTH_WIDTH + GAP_X),
+                  window);
+    }
 }
 
 // Could split the draw function and put some here for compatibility with
