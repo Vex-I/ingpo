@@ -53,9 +53,13 @@ void Dashboard::initialize() {
     initColors();
 
     addWidget(std::make_unique<Calendar>());
-    addWidget(std::make_unique<Notes>());
     addWidget(std::make_unique<Todo>());
     addWidget(std::make_unique<GithubCommits>());
+    addWidget(std::make_unique<Placeholder>("Clock"));
+    addWidget(std::make_unique<Notes>());
+    addWidget(std::make_unique<Placeholder>("Events"));
+    addWidget(std::make_unique<Placeholder>("Timer"));
+    addWidget(std::make_unique<Placeholder>("System"));
     layout.setMode(Mode::Fixed);
 
     resize();

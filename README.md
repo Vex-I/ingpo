@@ -35,7 +35,7 @@ You might want to install it properly on your user (I'll make the script later.)
 - [ ] Additional Panels 
     - [ ] Battery
     - [ ] Events
-    - [ ] Uptime
+    - [ ] System 
     - [ ] Github commits
     - [ ] Github repo status
     - [ ] Timer

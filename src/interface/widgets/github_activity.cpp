@@ -138,20 +138,6 @@ void GithubCommits::drawGraph(WINDOW* window, int top, std::time_t since) {
             wattroff(window, attributes);
         }
     }
-
-    // Legend, under the graph
-    int legendWidth = 5 + 5 * CELL_WIDTH + 4; // "Less " cells "More"
-    if (legendWidth > cols) return;
-    int x = 0;
-    mvwaddstr(window, top + 8, x, "Less ");
-    x += 5;
-    for (int level = 0; level <= 4; ++level, x += CELL_WIDTH) {
-        int attributes = levelAttributes(level);
-        wattron(window, attributes);
-        mvwaddstr(window, top + 8, x, CELL);
-        wattroff(window, attributes);
-    }
-    mvwaddstr(window, top + 8, x, "More");
 }
 
 void GithubCommits::draw(WINDOW* window) {

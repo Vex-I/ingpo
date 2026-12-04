@@ -77,15 +77,16 @@ std::unique_ptr<SlotNode> LayoutManager::pane(const std::string& title) {
 }
 
 std::unique_ptr<SlotNode> LayoutManager::buildFixed() {
-    return column(0.45f,
-        row(0.35f, 
+    return column(0.5f,
+        row(0.4f, 
             pane("Calendar"),
-                row(0.5f,
-                    pane("Notes"),
-                    pane("Todo")
-                )
+            pane("Todo")
         ),
-            pane("GitHub"));
+            row(0.20f,
+            column(0.5f, pane("GitHub"), pane("Clock")),
+            row(0.3f, pane("Notes"), row(0.5f, pane("Events"), column(0.5f, pane("Timer"), pane("System"))))
+            )
+        );
 }
 
 std::unique_ptr<SlotNode> LayoutManager::build(
