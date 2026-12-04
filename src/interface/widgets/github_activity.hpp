@@ -32,7 +32,7 @@ class GithubCommits : public Widget {
         void startFetch();
         void finishFetch(github::Activity result);
 
-        void drawGraph(WINDOW* window, int top, std::time_t since);
+        void drawGraph(WINDOW* window, std::time_t since);
     public:
         std::string title() const override;
         void handleInput(int key) override;

@@ -36,7 +36,7 @@ int monthOf(std::time_t date) {
 std::time_t monthBefore(std::time_t date) {
     std::tm utc = {};
     gmtime_r(&date, &utc);
-    utc.tm_mon -= 1; // timegm carries into the year, and past short months
+    utc.tm_mon -= 3; // timegm carries into the year, and past short months
     return timegm(&utc);
 }
 
@@ -96,8 +96,9 @@ void GithubCommits::handleInput(int key) {
 }
 
 
-void GithubCommits::drawGraph(WINDOW* window, int top, std::time_t since) {
+void GithubCommits::drawGraph(WINDOW* window, std::time_t since) {
     int cols = getmaxx(window);
+    int rows = getmaxy(window);
     const auto& weeks = activity.weeks;
 
     // The weeks that reach into the past month
@@ -106,14 +107,13 @@ void GithubCommits::drawGraph(WINDOW* window, int top, std::time_t since) {
         --first;
     }
 
-    // Day labels, like GitHub
-    mvwaddstr(window, top + 2, 0, "Mon");
-    mvwaddstr(window, top + 4, 0, "Wed");
-    mvwaddstr(window, top + 6, 0, "Fri");
+    int xoffset = (cols - ((weeks.size() - first)* CELL_WIDTH)) / 2;
+    int top = (rows - 8) / 2;
+
 
     int labelEnd = 0; // first free column on the months row
     for (std::size_t w = first; w < weeks.size(); ++w) {
-        int x = LABEL_WIDTH + static_cast<int>(w - first) * CELL_WIDTH;
+        int x = static_cast<int>(w - first) * CELL_WIDTH;
         if (x + 1 > cols) break;
 
         // Name the month above the first week that starts in it
@@ -125,7 +125,7 @@ void GithubCommits::drawGraph(WINDOW* window, int top, std::time_t since) {
             newMonth = false;
         }
         if (newMonth && x >= labelEnd && x + 3 <= cols) {
-            mvwaddstr(window, top, x, MONTHS[month]);
+            mvwaddstr(window, top, x + xoffset, MONTHS[month]);
             labelEnd = x + 4;
         }
 
@@ -134,7 +134,7 @@ void GithubCommits::drawGraph(WINDOW* window, int top, std::time_t since) {
             if (!inRange(day, since)) continue;
             int attributes = levelAttributes(day.level);
             wattron(window, attributes);
-            mvwaddstr(window, top + 1 + day.weekday, x, CELL);
+            mvwaddstr(window, top + 1 + day.weekday, x + xoffset, CELL);
             wattroff(window, attributes);
         }
     }
@@ -142,10 +142,11 @@ void GithubCommits::drawGraph(WINDOW* window, int top, std::time_t since) {
 
 void GithubCommits::draw(WINDOW* window) {
     int cols = getmaxx(window);
+    int rows = getmaxy(window);
 
     if (!hasData) {
-        std::string message = error.empty() || pending ? "Loading GitHub activity…" : error;
-        mvwaddstr(window, 0, 0, fit(message, cols).c_str());
+        std::string message = error.empty() || pending ? "Loading GitHub activity..." : error;
+        mvwaddstr(window, rows / 2, (cols - message.size()) / 2, fit(message, cols).c_str());
         return;
     }
 
@@ -154,14 +155,8 @@ void GithubCommits::draw(WINDOW* window) {
     for (const auto& week : activity.weeks) {
         if (!week.empty()) today = std::max(today, week.back().date);
     }
+
     std::time_t since = monthBefore(today);
 
-    int contributions = 0;
-    for (const auto& week : activity.weeks) {
-        for (const Day& day : week) {
-            if (inRange(day, since)) contributions += day.count;
-        }
-    }
-
-    drawGraph(window, HEADER_ROWS, since);
+    drawGraph(window, since);
 }
