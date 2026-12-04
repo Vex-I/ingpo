@@ -160,7 +160,14 @@ void LayoutManager::updateWindow(WidgetSlot& slot) {
     if (!slot.window) return;
 
     slot.content = derwin(slot.window, r.height - 2, r.width - 2, 1, 1);
-    if (!slot.content) slot.destroyWindows();
+    if (!slot.content) {
+        slot.destroyWindows();
+        return;
+    }
+
+    // Same colors as the rest of the screen
+    wbkgd(slot.window, getbkgd(stdscr));
+    wbkgd(slot.content, getbkgd(stdscr));
 }
 
 void LayoutManager::updateLayout(Rect newBounds) {

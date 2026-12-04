@@ -1,5 +1,6 @@
 #include "todo.hpp"
 #include "../text.hpp"
+#include "../theme.hpp"
 #include <algorithm>
 #include <cstdio>
 #include <ctime>
@@ -13,7 +14,6 @@ const int HEADER_ROWS = 1;
 const int DUE_WIDTH = 6; // Dec 05
 const int MAX_PROJECT_WIDTH = 12;
 const int MIN_DESCRIPTION_WIDTH = 12;
-const int COLOR_OVERDUE = 2;
 
 std::string formatUrgency(float urgency) {
     char buffer[64];
@@ -143,7 +143,7 @@ void Todo::drawList(WINDOW* window) {
         if (showDue) line += " " + fit(formatDue(task.due), DUE_WIDTH);
 
         int attributes = i == selected ? A_REVERSE : A_NORMAL;
-        if (task.due != 0 && task.due < now) attributes |= COLOR_PAIR(COLOR_OVERDUE);
+        if (task.due != 0 && task.due < now) attributes |= COLOR_PAIR(PAIR_OVERDUE);
         wattron(window, attributes);
         mvwaddstr(window, HEADER_ROWS + row, 0, fit(line, cols).c_str());
         wattroff(window, attributes);

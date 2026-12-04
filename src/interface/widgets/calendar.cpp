@@ -1,4 +1,5 @@
 #include "calendar.hpp"
+#include "../theme.hpp"
 #include <algorithm>
 #include <vector>
 #include <string>
@@ -68,13 +69,13 @@ void drawMonth(int year, int month, int todayY, int todayM, int todayD, int top,
         bool isToday = (year == todayY && month == todayM && day == todayD);
 
         if (isToday) {
-            wattron(window, COLOR_PAIR(1) | A_BOLD);
+            wattron(window, COLOR_PAIR(PAIR_ACCENT) | A_BOLD);
         }
 
         mvwprintw(window, row, col, "%2d", day);
 
         if (isToday) {
-            wattroff(window, COLOR_PAIR(1) | A_BOLD);
+            wattroff(window, COLOR_PAIR(PAIR_ACCENT) | A_BOLD);
         }
 
         col += 3;

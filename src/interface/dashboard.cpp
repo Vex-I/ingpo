@@ -1,4 +1,5 @@
 #include "dashboard.hpp"
+#include "theme.hpp"
 #include "widgets/calendar.hpp"
 #include "widgets/notes.hpp"
 #include "widgets/placeholder.hpp"
@@ -48,12 +49,7 @@ void Dashboard::initialize() {
     curs_set(0);
     timeout(TICK_MS);
 
-    if (has_colors()) {
-        start_color();
-        use_default_colors();
-        init_pair(1, COLOR_GREEN, -1); // today, and the focused pane
-        init_pair(2, COLOR_RED, -1);   // overdue tasks
-    }
+    initColors();
 
     addWidget(std::make_unique<Calendar>());
     addWidget(std::make_unique<Notes>());
@@ -159,7 +155,7 @@ void Dashboard::drawWidgets() {
         WidgetSlot& slot = layout.getSlot(i);
         if (!slot.window) continue;
 
-        int attributes = i == focused ? (COLOR_PAIR(1) | A_BOLD) : A_NORMAL;
+        int attributes = i == focused ? (COLOR_PAIR(PAIR_ACCENT) | A_BOLD) : A_NORMAL;
 
         werase(slot.window);
         wattron(slot.window, attributes);

@@ -17,6 +17,7 @@ add_executable(${PROJECT_NAME}
     src/interface/editor.cpp
     src/interface/layout_manager.cpp
     src/interface/text.cpp
+    src/interface/theme.cpp
     src/interface/widgets/calendar.cpp
     src/interface/widgets/notes.cpp
     src/interface/widgets/placeholder.cpp
