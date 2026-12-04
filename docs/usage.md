@@ -47,3 +47,12 @@ Overdue tasks are red. Narrow panes hide the project, then the due date.
 | `j` / `k` or down / up | Move down / up |
 | `PageDown` / `PageUp` | Move by a page |
 | `g` / `G` or `Home` / `End` | Go to the first / last task |
+
+## GitHub
+Shows your GitHub contribution graph for the past month. It reads it through
+the [GitHub CLI](https://cli.github.com), so `gh` has to be installed and logged
+in (`gh auth login`). It refreshes every 5 minutes, in the background.
+
+| Key | Action |
+| --- | --- |
+| `r` | Refresh now |

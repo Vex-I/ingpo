@@ -85,7 +85,7 @@ std::unique_ptr<SlotNode> LayoutManager::buildFixed() {
                     pane("Todo")
                 )
         ),
-            pane("Commits"));
+            pane("GitHub"));
 }
 
 std::unique_ptr<SlotNode> LayoutManager::build(
