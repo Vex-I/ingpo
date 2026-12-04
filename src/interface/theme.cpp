@@ -3,13 +3,10 @@
 
 namespace {
 
-// Colors from the 256 color palette. Pick from 16-231 or 233-255: pywal
-// changes 0-15 and 232, and terminal themes usually change 0-15 too. A chart
-// of the numbers: https://www.ditig.com/256-colors-cheat-sheet
-const short BACKGROUND = 235; // dark gray
+const short BACKGROUND = 16; // dark gray
 const short FOREGROUND = 252; // light gray
-const short ACCENT = 114;     // green
-const short OVERDUE = 203;    // red
+const short ACCENT = 46;     // green
+const short OVERDUE = 196;    // red
 
 }
 
