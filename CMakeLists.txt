@@ -14,6 +14,7 @@ find_package(Threads REQUIRED)
 
 add_executable(${PROJECT_NAME} 
     src/main.cpp
+    src/calendar_file.cpp
     src/github.cpp
     src/process.cpp
     src/taskwarrior.cpp
@@ -24,6 +25,7 @@ add_executable(${PROJECT_NAME}
     src/interface/theme.cpp
     src/interface/widgets/calendar.cpp
     src/interface/widgets/clock.cpp
+    src/interface/widgets/events.cpp
     src/interface/widgets/github_activity.cpp
     src/interface/widgets/notes.cpp
     src/interface/widgets/placeholder.cpp

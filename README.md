@@ -33,10 +33,8 @@ You might want to install it properly on your user (I'll make the script later.)
 
 ### Planned Implementation
 - [ ] Additional Panels 
-    - [ ] Battery
-    - [ ] Events
+    - [x] Events
     - [ ] System 
-    - [ ] Github commits
-    - [ ] Github repo status
+    - [x] Github commits
     - [ ] Timer
-- [ ] Google Calendar Integration
+- [x] Google Calendar Integration

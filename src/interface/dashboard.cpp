@@ -2,6 +2,7 @@
 #include "theme.hpp"
 #include "widgets/calendar.hpp"
 #include "widgets/clock.hpp"
+#include "widgets/events.hpp"
 #include "widgets/github_activity.hpp"
 #include "widgets/notes.hpp"
 #include "widgets/placeholder.hpp"
@@ -58,7 +59,7 @@ void Dashboard::initialize() {
     addWidget(std::make_unique<GithubCommits>());
     addWidget(std::make_unique<Clock>());
     addWidget(std::make_unique<Notes>());
-    addWidget(std::make_unique<Placeholder>("Events"));
+    addWidget(std::make_unique<Events>());
     addWidget(std::make_unique<Placeholder>("Timer"));
     addWidget(std::make_unique<Placeholder>("System"));
     layout.setMode(Mode::Fixed);

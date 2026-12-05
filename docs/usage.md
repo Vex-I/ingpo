@@ -79,3 +79,31 @@ America/New_York  NYC office
 | `g` / `G` or `Home` / `End` | Go to the first / last zone |
 | `a` | Add a zone: type its name, like `Asia/Tokyo`, then `Enter` (`Esc` cancels) |
 | `d` | Remove the selected zone: `y` confirms, any other key cancels |
+
+## Events
+Lists your events for today and the next 13 days, under a heading per day.
+Events in progress are green, and today's finished ones are dimmed.
+
+It reads every `.ics` file in `~/.ingpo/calendars`, and downloads the calendar
+URLs listed in `~/.ingpo/calendars/urls`, one per line (`#` starts a comment).
+Downloads need `curl`, and run in the background every 30 minutes. The last
+good copy is kept in `~/.ingpo/calendars/.cache`, so the events stay while you
+are offline. Files are reread every 5 minutes.
+
+To show a Google Calendar, open its settings, find *Integrate calendar*, and
+copy the *Secret address in iCal format* into the `urls` file. Treat that
+address like a password: anyone with it can read the calendar. Google updates
+it only every few hours, so new events can take a while to show up.
+
+Repeating events support daily, weekly, monthly and yearly rules with
+`INTERVAL`, `COUNT`, `UNTIL`, `BYDAY` and `BYMONTHDAY`, plus skipped and moved
+occurrences. A rule using anything else shows only its first occurrence.
+Zones are read by their tz database name; others, like Windows zone names, are
+read as local time.
+
+| Key | Action |
+| --- | --- |
+| `j` / `k` or down / up | Scroll down / up |
+| `PageDown` / `PageUp` | Scroll by a page |
+| `g` / `G` or `Home` / `End` | Go to the top / bottom |
+| `r` | Download and reread now |
