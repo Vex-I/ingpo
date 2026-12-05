@@ -156,7 +156,18 @@ void GithubCommits::draw(WINDOW* window) {
         if (!week.empty()) today = std::max(today, week.back().date);
     }
 
+
+
     std::time_t since = monthBefore(today);
 
+    int contributions = 0;
+
+    for (const auto& week : activity.weeks) {
+        for (const Day& day : week) {
+            if (inRange(day, since)) contributions += day.count;
+        }
+    }
+
     drawGraph(window, since);
+    mvwprintw(window, rows - 1, 0, "Contributions: %d", contributions);
 }

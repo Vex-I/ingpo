@@ -56,3 +56,26 @@ in (`gh auth login`). It refreshes every 5 minutes, in the background.
 | Key | Action |
 | --- | --- |
 | `r` | Refresh now |
+
+## Clock
+Shows the local time and date, the UTC offset and week number, and the time in
+other zones. Each zone shows its time, `+1` or `-1` when it is already tomorrow
+or still yesterday there, and how far it is from you. Zones outside 09:00 to
+17:00 their time are dimmed.
+
+The zones are kept in `~/.ingpo/clocks`, one per line: a zone name from the tz
+database, then an optional label. Blank lines and lines starting with `#` are
+skipped, but adding or removing a zone in the pane rewrites the file without
+them.
+
+```
+Asia/Tokyo
+America/New_York  NYC office
+```
+
+| Key | Action |
+| --- | --- |
+| `j` / `k` or down / up | Move down / up |
+| `g` / `G` or `Home` / `End` | Go to the first / last zone |
+| `a` | Add a zone: type its name, like `Asia/Tokyo`, then `Enter` (`Esc` cancels) |
+| `d` | Remove the selected zone: `y` confirms, any other key cancels |

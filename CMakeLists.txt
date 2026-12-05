@@ -1,8 +1,10 @@
 cmake_minimum_required(VERSION 3.23)
 project(Ingpo LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 
 set(CURSES_NEED_NCURSES TRUE)
 set(CURSES_NEED_WIDE TRUE)
@@ -21,6 +23,7 @@ add_executable(${PROJECT_NAME}
     src/interface/text.cpp
     src/interface/theme.cpp
     src/interface/widgets/calendar.cpp
+    src/interface/widgets/clock.cpp
     src/interface/widgets/github_activity.cpp
     src/interface/widgets/notes.cpp
     src/interface/widgets/placeholder.cpp
