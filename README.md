@@ -1,5 +1,7 @@
 # Ingpo - A Personal Information Dashboard TUI
 
+![Demo](./docs/demo.png)
+
 Ingpo is a personal information dashboard that runs in your terminal, showing
 you your notes, todo list, calendar, recent commits, . An alternative to note
 management setup such as neovim. Inspired by `wtfutil/wtf`, but with a `ncurses`
