@@ -263,6 +263,7 @@ void Events::draw(WINDOW* window) {
         if (day != heading) {
             heading = day;
             std::string text = day == today ? "Today" : day == tomorrow ? "Tomorrow" : format("%a %d %b", day);
+            rows.push_back({""});
             rows.push_back({text, "", A_BOLD});
         }
 
@@ -294,7 +295,7 @@ void Events::draw(WINDOW* window) {
                 : fit(item.name, nameWidth) + " " + std::string(
                         static_cast<std::size_t>(std::max(0, TIME_WIDTH - columns(item.time))), ' ') + item.time;
         wattron(window, item.attributes);
-        mvwaddstr(window, row, 0, fit(line, cols).c_str());
+        mvwaddstr(window, row - 1, 0, fit(line, cols).c_str());
         wattroff(window, item.attributes);
     }
 
