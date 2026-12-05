@@ -81,7 +81,7 @@ America/New_York  NYC office
 | `d` | Remove the selected zone: `y` confirms, any other key cancels |
 
 ## Events
-Lists your events for today and the next 13 days, under a heading per day.
+Lists your events for today and the next 60 days, under a heading per day.
 Events in progress are green, and today's finished ones are dimmed.
 
 It reads every `.ics` file in `~/.ingpo/calendars`, and downloads the calendar
@@ -107,3 +107,20 @@ read as local time.
 | `PageDown` / `PageUp` | Scroll by a page |
 | `g` / `G` or `Home` / `End` | Go to the top / bottom |
 | `r` | Download and reread now |
+
+## System
+Shows basic system info, read from `/proc` and `/sys` every 30 seconds:
+
+| Row | Meaning |
+| --- | --- |
+| CPU | Share of CPU time in use since the last update |
+| RAM | Memory in use, as `free` counts it |
+| Disk | Space used on `/`. The share leaves out the space kept for root, like `df` |
+| Battery | Charge and whether it is charging. Hidden without a battery |
+| Load | Load average over the last minute |
+| Temp | CPU temperature. Hidden without a known sensor |
+| Uptime | Time since the system started |
+
+| Key | Action |
+| --- | --- |
+| `r` | Update now |

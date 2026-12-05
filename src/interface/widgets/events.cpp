@@ -17,7 +17,7 @@ using Clock = std::chrono::steady_clock;
 
 namespace {
 
-const int DAYS_AHEAD = 14;
+const int DAYS_AHEAD = 60;
 const std::chrono::minutes RELOAD_INTERVAL(5);    // reread the files
 const std::chrono::minutes DOWNLOAD_INTERVAL(30); // download the URLs again
 const int DOWNLOAD_TIMEOUT_MS = 25000;
@@ -254,7 +254,7 @@ void Events::draw(WINDOW* window) {
         rows.push_back({"to ~/.ingpo/calendars, or URLs", "", A_NORMAL});
         rows.push_back({"to ~/.ingpo/calendars/urls", "", A_NORMAL});
     } else if (loaded.events.empty()) {
-        rows.push_back({"No events in the next 2 weeks", "", A_NORMAL});
+        rows.push_back({"No events in the next 60 days", "", A_NORMAL});
     }
 
     for (const ics::Event& event : loaded.events) {

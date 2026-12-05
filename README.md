@@ -34,7 +34,7 @@ You might want to install it properly on your user (I'll make the script later.)
 ### Planned Implementation
 - [ ] Additional Panels 
     - [x] Events
-    - [ ] System 
+    - [x] System 
     - [x] Github commits
     - [ ] Timer
 - [x] Google Calendar Integration
