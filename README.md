@@ -24,14 +24,30 @@ and `nlohmann-json` (`sudo apt install nlohmann-json3-dev` on Debian), and
 compile the program using `cmake`. The Todo pane shows your tasks if
 [Taskwarrior](https://taskwarrior.org) is installed.
 
+To build and install it in one go, run
+```
+./install.sh              # into ~/.local, no root needed
+./install.sh /usr/local   # system-wide, asks for sudo
+```
+which puts `ingpo` in `<prefix>/bin` and the docs in `<prefix>/share/doc/ingpo`.
+Make sure `<prefix>/bin` is on your `PATH`. To remove it again, run
+`cmake --build build --target uninstall`.
+
+Or do the steps yourself:
+```
+cmake -S . -B build
+cmake --build build
+cmake --install build --prefix ~/.local
+```
+
 ## Usage
 See [usage](docs/usage.md) for complete reference.
 
 To start the program, simply run
 ```
-./ingpo
+ingpo
 ```
-You might want to install it properly on your user (I'll make the script later.)
+or `./build/ingpo` without installing.
 
 ### Planned Implementation
 - [ ] Additional Panels 
