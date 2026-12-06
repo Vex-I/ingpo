@@ -11,7 +11,7 @@ namespace {
 
 const std::chrono::seconds REFRESH_INTERVAL(10);
 const int HEADER_ROWS = 1;
-const int DUE_WIDTH = 6; // Dec 05
+const int DUE_WIDTH = 12; // Dec 05
 const int MAX_PROJECT_WIDTH = 12;
 const int MIN_DESCRIPTION_WIDTH = 12;
 
@@ -26,7 +26,7 @@ std::string formatDue(std::time_t due) {
     char buffer[32];
     std::tm local = {};
     localtime_r(&due, &local);
-    std::strftime(buffer, sizeof buffer, "%b %d", &local);
+    std::strftime(buffer, sizeof buffer, "%b %d %H:%M", &local);
     return buffer;
 }
 
@@ -119,7 +119,7 @@ void Todo::drawList(WINDOW* window) {
     }
 
     // Urgency, mark, and the spaces after them
-    int remaining = cols - urgencyWidth - 3;
+    int remaining = cols - urgencyWidth - 7;
     int dueSpace = showDue ? DUE_WIDTH + 1 : 0;
     bool showProject = projectWidth > 0;
     if (showProject && remaining - dueSpace - projectWidth - 1 < MIN_DESCRIPTION_WIDTH) {
@@ -138,7 +138,9 @@ void Todo::drawList(WINDOW* window) {
         std::string urgency = formatUrgency(task.urgency);
         urgency.insert(0, static_cast<std::size_t>(urgencyWidth) - urgency.size(), ' ');
 
-        std::string line = std::to_string(task.id) + " " + urgency + " " + fit(mark(task), 1) + " " + fit(task.description, remaining);
+        std::string line = "#" + std::to_string(task.id) + " " + urgency + " " +
+                           fit(mark(task), 1) + " " +
+                           fit(task.description, remaining);
         if (showProject) line += " " + fit(task.project, projectWidth);
         if (showDue) line += " " + fit(formatDue(task.due), DUE_WIDTH);
 
