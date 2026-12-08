@@ -7,6 +7,7 @@ const short BACKGROUND = 16; // dark gray
 const short FOREGROUND = 252; // light gray
 const short ACCENT = 46;     // green
 const short OVERDUE = 196;    // red
+const short CRITICAL = 228;
 const short LEVELS[] = {237, 22, 28, 34, 46}; // gray, then darker to brighter green
 
 bool manyColors = false;
@@ -22,6 +23,7 @@ void initColors() {
         init_pair(PAIR_NORMAL, FOREGROUND, BACKGROUND);
         init_pair(PAIR_ACCENT, ACCENT, BACKGROUND);
         init_pair(PAIR_OVERDUE, OVERDUE, BACKGROUND);
+        init_pair(PAIR_CRITICAL, CRITICAL, BACKGROUND);
         for (int level = 0; level <= 4; ++level) {
             init_pair(static_cast<short>(PAIR_LEVEL_0 + level), LEVELS[level], BACKGROUND);
         }

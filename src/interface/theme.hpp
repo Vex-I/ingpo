@@ -5,6 +5,7 @@ enum ColorPair {
     PAIR_NORMAL = 1,  // all text, and the background of the whole screen
     PAIR_ACCENT = 2,  // today, and the border of the focused pane
     PAIR_OVERDUE = 3, // overdue tasks
+    PAIR_CRITICAL = 9, // critical task
 
     // Contribution graph, from no contributions to the most. Contiguous, so
     // PAIR_LEVEL_0 + level works.

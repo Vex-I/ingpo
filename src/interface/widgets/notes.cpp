@@ -309,9 +309,9 @@ void Notes::drawList(WINDOW* window) {
         std::string line = fit(tab.notes[i].name, nameWidth);
         if (showTime) line += " " + formatTime(tab.notes[i].edited);
 
-        if (i == tab.selected) wattron(window, A_STANDOUT);
+        if (i == tab.selected) wattron(window, A_BOLD);
         mvwaddstr(window, HEADER_ROWS + row, 0, line.c_str());
-        if (i == tab.selected) wattroff(window, A_STANDOUT);
+        if (i == tab.selected) wattroff(window, A_BOLD);
     }
 }
 
