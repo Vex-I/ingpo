@@ -147,8 +147,7 @@ void Todo::drawList(WINDOW* window) {
         int attributes = i == selected ? A_BOLD : A_NORMAL;
 
         if (task.due != 0 && task.due < now) attributes |= COLOR_PAIR(PAIR_OVERDUE);
-
-        else if (task.urgency >= 5.0) attributes |= COLOR_PAIR(PAIR_CRITICAL);
+        else if (task.urgency >= 8.0) attributes |= COLOR_PAIR(PAIR_CRITICAL);
 
         wattron(window, attributes);
         mvwaddstr(window, HEADER_ROWS + row, 0, fit(line, cols).c_str());

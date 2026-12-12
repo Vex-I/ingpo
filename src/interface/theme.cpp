@@ -3,9 +3,9 @@
 
 namespace {
 
-const short BACKGROUND = 16; // dark gray
-const short FOREGROUND = 252; // light gray
-const short ACCENT = 46;     // green
+const short BACKGROUND = 234; // dark gray
+const short FOREGROUND = 251; // light gray
+const short ACCENT = 84;     // green
 const short OVERDUE = 196;    // red
 const short CRITICAL = 228;
 const short LEVELS[] = {237, 22, 28, 34, 46}; // gray, then darker to brighter green
