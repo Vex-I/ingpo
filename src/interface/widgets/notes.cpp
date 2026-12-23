@@ -1,6 +1,7 @@
 #include "notes.hpp"
 #include "../editor.hpp"
 #include "../text.hpp"
+#include "../theme.hpp"
 #include <algorithm>
 #include <cerrno>
 #include <cstdio>
@@ -307,10 +308,15 @@ void Notes::drawList(WINDOW* window) {
         if (i >= tab.notes.size()) break;
 
         std::string line = fit(tab.notes[i].name, nameWidth);
-        if (showTime) line += " " + formatTime(tab.notes[i].edited);
 
         if (i == tab.selected) wattron(window, A_BOLD);
         mvwaddstr(window, HEADER_ROWS + row, 0, line.c_str());
+        if (showTime) {
+            auto line = " " + formatTime(tab.notes[i].edited);
+            wattron(window, COLOR_PAIR(PAIR_FADED));
+            mvwaddstr(window, HEADER_ROWS + row, nameWidth, line.c_str());
+            wattroff(window, COLOR_PAIR(PAIR_FADED));
+        }
         if (i == tab.selected) wattroff(window, A_BOLD);
     }
 }

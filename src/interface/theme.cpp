@@ -3,10 +3,12 @@
 
 namespace {
 
-const short BACKGROUND = 234; // dark gray
+const short BACKGROUND = 233; // dark gray
+const short FADED = 238;
 const short FOREGROUND = 251; // light gray
-const short ACCENT = 84;     // green
-const short OVERDUE = 196;    // red
+const short HEADING = 39;
+const short ACCENT = 155;     // green
+const short OVERDUE = 160;    // red
 const short CRITICAL = 228;
 const short LEVELS[] = {237, 22, 28, 34, 46}; // gray, then darker to brighter green
 
@@ -24,6 +26,8 @@ void initColors() {
         init_pair(PAIR_ACCENT, ACCENT, BACKGROUND);
         init_pair(PAIR_OVERDUE, OVERDUE, BACKGROUND);
         init_pair(PAIR_CRITICAL, CRITICAL, BACKGROUND);
+        init_pair(PAIR_HEADING, HEADING, BACKGROUND);
+        init_pair(PAIR_FADED, FADED, BACKGROUND);
         for (int level = 0; level <= 4; ++level) {
             init_pair(static_cast<short>(PAIR_LEVEL_0 + level), LEVELS[level], BACKGROUND);
         }
@@ -33,6 +37,8 @@ void initColors() {
         init_pair(PAIR_NORMAL, -1, -1);
         init_pair(PAIR_ACCENT, COLOR_GREEN, -1);
         init_pair(PAIR_OVERDUE, COLOR_RED, -1);
+        init_pair(PAIR_CRITICAL, COLOR_YELLOW, -1);
+        init_pair(PAIR_FADED, -1, -1);
         init_pair(PAIR_LEVEL_0, -1, -1);
         for (int level = 1; level <= 4; ++level) {
             init_pair(static_cast<short>(PAIR_LEVEL_0 + level), COLOR_GREEN, -1);

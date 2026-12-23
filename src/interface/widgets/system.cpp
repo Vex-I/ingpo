@@ -8,6 +8,7 @@
 #include <sstream>
 #include <sys/statvfs.h>
 #include <vector>
+#include "../theme.hpp"
 
 namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
@@ -230,6 +231,10 @@ void System::draw(WINDOW* window) {
 
     for (int row = 0; row < static_cast<int>(rows.size()) && row < getmaxy(window); ++row) {
         const auto& item = rows[static_cast<std::size_t>(row)];
-        mvwaddstr(window, row, 0, fit(fit(item.first, LABEL_WIDTH) + item.second, cols).c_str());
+        wattron(window, COLOR_PAIR(PAIR_ACCENT) | A_BOLD);
+        mvwaddstr(window, row, 0, fit(item.first, LABEL_WIDTH).c_str());
+        wattroff(window, COLOR_PAIR(PAIR_ACCENT) | A_BOLD);
+
+        mvwaddstr(window, row, LABEL_WIDTH, fit(item.second, cols - LABEL_WIDTH).c_str());
     }
 }

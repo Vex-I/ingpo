@@ -6,6 +6,8 @@ enum ColorPair {
     PAIR_ACCENT = 2,  // today, and the border of the focused pane
     PAIR_OVERDUE = 3, // overdue tasks
     PAIR_CRITICAL = 9, // critical task
+    PAIR_FADED = 10, // NORMAL, with A_DIM, was not faded enough.
+    PAIR_HEADING = 11,
 
     // Contribution graph, from no contributions to the most. Contiguous, so
     // PAIR_LEVEL_0 + level works.

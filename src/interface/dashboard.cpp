@@ -163,13 +163,15 @@ void Dashboard::drawWidgets() {
         WidgetSlot& slot = layout.getSlot(i);
         if (!slot.window) continue;
 
-        int attributes = i == focused ? (COLOR_PAIR(PAIR_ACCENT) | A_BOLD) : A_NORMAL;
+        int attributes = i == focused ? (COLOR_PAIR(PAIR_NORMAL) | A_BOLD) : COLOR_PAIR(PAIR_FADED);
 
         werase(slot.window);
         wattron(slot.window, attributes);
         box(slot.window, 0, 0);
-        std::string title = " " + slot.widget->title() + " ";
+        std::string title = "|" + slot.widget->title() + "|";
+        wattron(slot.window, COLOR_PAIR(PAIR_ACCENT));
         mvwaddnstr(slot.window, 0, 1, title.c_str(), getmaxx(slot.window) - 2);
+        wattroff(slot.window, COLOR_PAIR(PAIR_ACCENT));
         wattroff(slot.window, attributes);
 
         slot.widget->draw(slot.content);

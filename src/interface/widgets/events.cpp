@@ -264,7 +264,7 @@ void Events::draw(WINDOW* window) {
             heading = day;
             std::string text = day == today ? "Today" : day == tomorrow ? "Tomorrow" : format("%a %d %b", day);
             rows.push_back({""});
-            rows.push_back({text, "", A_BOLD});
+            rows.push_back({text, "", COLOR_PAIR(PAIR_HEADING) | A_BOLD});
         }
 
         int attributes = A_NORMAL;
@@ -291,11 +291,18 @@ void Events::draw(WINDOW* window) {
         if (i >= rows.size()) break;
         const Row& item = rows[i];
 
-        std::string line = item.time.empty() ? fit(item.name, cols)
-                : fit(item.name, nameWidth) + " " + std::string(
-                        static_cast<std::size_t>(std::max(0, TIME_WIDTH - columns(item.time))), ' ') + item.time;
+        std::string line = item.name;
+
+        if (!item.time.empty()) {
+            std::string time = std::string(static_cast<std::size_t>(std::max(
+                            0, TIME_WIDTH - columns(item.time))),' ') + item.time;
+            wattron(window, COLOR_PAIR(PAIR_FADED));
+            mvwaddstr(window, row - 1, nameWidth, fit(time, TIME_WIDTH).c_str());
+            wattroff(window, COLOR_PAIR(PAIR_FADED));
+        };
+
         wattron(window, item.attributes);
-        mvwaddstr(window, row - 1, 0, fit(line, cols).c_str());
+        mvwaddstr(window, row - 1, 0, fit(line, nameWidth).c_str());
         wattroff(window, item.attributes);
     }
 

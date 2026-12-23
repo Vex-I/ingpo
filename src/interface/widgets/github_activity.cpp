@@ -125,7 +125,9 @@ void GithubCommits::drawGraph(WINDOW* window, std::time_t since) {
             newMonth = false;
         }
         if (newMonth && x >= labelEnd && x + 3 <= cols) {
+            wattron(window, A_BOLD);
             mvwaddstr(window, top, x + xoffset, MONTHS[month]);
+            wattroff(window, A_BOLD);
             labelEnd = x + 4;
         }
 
@@ -169,5 +171,7 @@ void GithubCommits::draw(WINDOW* window) {
     }
 
     drawGraph(window, since);
+    wattron(window, COLOR_PAIR(PAIR_ACCENT) | A_BOLD);
     mvwprintw(window, rows - 1, 0, "Contributions: %d", contributions);
+    wattroff(window, COLOR_PAIR(PAIR_ACCENT) | A_BOLD);
 }

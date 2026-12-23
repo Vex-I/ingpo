@@ -52,9 +52,9 @@ void drawMonth(int year, int month, int todayY, int todayM, int todayD, int top,
 
     std::string monthName = monthNames[month - 1] + " " + std::to_string(year);
 
-    wattron(window, A_BOLD);
+    wattron(window, COLOR_PAIR(PAIR_HEADING) | A_BOLD);
     mvwprintw(window, top, left + (MONTH_WIDTH - static_cast<int>(monthName.length())) / 2, "%s", monthName.c_str());
-    wattroff(window, A_BOLD);
+    wattroff(window, COLOR_PAIR(PAIR_HEADING) | A_BOLD);
 
     mvwprintw(window, top + 2, left, "%s", labelString.c_str());
     mvwhline(window, top + 3, left, ACS_HLINE, MONTH_WIDTH);
