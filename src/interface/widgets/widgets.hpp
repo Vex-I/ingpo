@@ -16,6 +16,10 @@ class Widget {
         // widgets where the user is typing text.
         virtual bool capturesInput() const { return false; }
 
+        // Short list of the keys the widget takes, shown on the bottom border
+        // of the pane. Empty means no hint bar.
+        virtual std::string hints() const { return ""; }
+
         virtual void update() = 0;
 
         // `window` is the area inside the pane border. It is already cleared,

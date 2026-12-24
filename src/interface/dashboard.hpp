@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <memory>
+#include <string>
 #include "layout_manager.hpp"
 
 class Dashboard {
@@ -22,6 +23,7 @@ class Dashboard {
 
         void updateWidgets();
         void drawWidgets();
+        void drawHints(WINDOW* window, const std::string& hints, int borderAttributes);
     public:
         // Runs until the user quits. Returns the process exit code.
         int run();

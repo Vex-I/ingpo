@@ -48,6 +48,7 @@ class Events : public Widget {
         Events();
         std::string title() const override;
         void handleInput(int key) override;
+        std::string hints() const override;
         void update() override;
         void draw(WINDOW* window) override;
 };

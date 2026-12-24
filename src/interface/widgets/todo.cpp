@@ -71,6 +71,10 @@ void Todo::moveSelection(int amount) {
     select(static_cast<std::size_t>(std::clamp(static_cast<int>(selected) + amount, 0, last)));
 }
 
+std::string Todo::hints() const {
+    return "j/k move  g/G top/end  PgUp/PgDn page";
+}
+
 void Todo::handleInput(int key) {
     int all = static_cast<int>(list.tasks.size());
 

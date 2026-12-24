@@ -140,6 +140,12 @@ void Notes::openSelected() {
     }
 }
 
+std::string Notes::hints() const {
+    if (naming) return "Enter create  Esc cancel";
+    if (!deleting.empty()) return "y delete  any other key cancel";
+    return "j/k move  h/l tab  Enter open  n new  m move  d delete";
+}
+
 bool Notes::capturesInput() const {
     return naming || !deleting.empty();
 }

@@ -221,6 +221,10 @@ void Events::update() {
     }
 }
 
+std::string Events::hints() const {
+    return "j/k scroll  g/G top/end  r refresh";
+}
+
 void Events::handleInput(int key) {
     switch (key) {
         case 'j': case KEY_DOWN: scroll += 1; break;

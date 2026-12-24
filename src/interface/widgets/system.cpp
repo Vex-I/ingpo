@@ -202,6 +202,10 @@ void System::update() {
     read();
 }
 
+std::string System::hints() const {
+    return "r refresh";
+}
+
 void System::handleInput(int key) {
     if (key == 'r') refreshRequested = true;
 }

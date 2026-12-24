@@ -52,6 +52,7 @@ class Clock : public Widget {
         Clock();
         std::string title() const override;
         void handleInput(int key) override;
+        std::string hints() const override;
         bool capturesInput() const override;
         void update() override;
         void draw(WINDOW* window) override;

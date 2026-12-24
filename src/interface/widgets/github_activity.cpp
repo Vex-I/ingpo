@@ -91,6 +91,10 @@ void GithubCommits::update() {
     }
 }
 
+std::string GithubCommits::hints() const {
+    return "r refresh";
+}
+
 void GithubCommits::handleInput(int key) {
     if (key == 'r') startFetch();
 }

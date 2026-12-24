@@ -155,6 +155,10 @@ void Calendar::prevYear() {
    currentY--; 
 }
 
+std::string Calendar::hints() const {
+    return "h/l month  H/L year";
+}
+
 void Calendar::handleInput(int key) {
     switch(key) {
         case 'l':

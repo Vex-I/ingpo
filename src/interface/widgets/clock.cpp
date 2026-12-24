@@ -151,6 +151,12 @@ void Clock::moveSelection(int amount) {
     selected = static_cast<std::size_t>(std::clamp(static_cast<int>(selected) + amount, 0, last));
 }
 
+std::string Clock::hints() const {
+    if (adding) return "Enter add  Esc cancel";
+    if (removing) return "y remove  any other key cancel";
+    return "j/k move  g/G top/end  a add  d remove";
+}
+
 bool Clock::capturesInput() const {
     return adding || removing;
 }
