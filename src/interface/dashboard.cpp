@@ -109,6 +109,11 @@ void Dashboard::handleKey(int key) {
         return;
     }
 
+    if( key >= 48  && key <= 57) {
+        focused = key - 48;
+        return;
+    }
+
     switch (key) {
         case KEY_PREFIX: awaitingCommand = true; break;
         case '\t':       cycleFocus(1); break;
@@ -170,7 +175,8 @@ void Dashboard::drawWidgets() {
         box(slot.window, 0, 0);
         std::string title = "|" + slot.widget->title() + "|";
         wattron(slot.window, COLOR_PAIR(PAIR_ACCENT));
-        mvwaddnstr(slot.window, 0, 1, title.c_str(), getmaxx(slot.window) - 2);
+        mvwaddstr(slot.window, 0, 1, title.c_str());
+        mvwaddstr(slot.window, 0, getmaxx(slot.window) - 4, ('|' + std::to_string(i) + '|').c_str());
         wattroff(slot.window, COLOR_PAIR(PAIR_ACCENT));
         wattroff(slot.window, attributes);
 

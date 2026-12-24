@@ -5,6 +5,7 @@
 | --- | --- |
 | `Tab` / `Shift-Tab` | Focus the next / previous pane |
 | `Ctrl-W`, then `h` `j` `k` `l` or an arrow key | Focus the pane in that direction |
+| `0`-`9` | Switch to the panel |
 | `q` | Quit |
 
 Every other key goes to the focused pane.
