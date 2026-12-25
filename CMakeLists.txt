@@ -34,6 +34,7 @@ add_executable(${PROJECT_NAME}
     src/interface/widgets/notes.cpp
     src/interface/widgets/placeholder.cpp
     src/interface/widgets/system.cpp
+    src/interface/widgets/timer.cpp
     src/interface/widgets/todo.cpp)
 
 target_include_directories(${PROJECT_NAME} PRIVATE include ${CURSES_INCLUDE_DIRS})

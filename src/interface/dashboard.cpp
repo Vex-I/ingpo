@@ -6,7 +6,7 @@
 #include "widgets/system.hpp"
 #include "widgets/github_activity.hpp"
 #include "widgets/notes.hpp"
-#include "widgets/placeholder.hpp"
+#include "widgets/timer.hpp"
 #include "widgets/todo.hpp"
 #include <clocale>
 #include <cstdio>
@@ -62,7 +62,7 @@ void Dashboard::initialize() {
     addWidget(std::make_unique<Clock>());
     addWidget(std::make_unique<Notes>());
     addWidget(std::make_unique<Events>());
-    addWidget(std::make_unique<Placeholder>("Timer"));
+    addWidget(std::make_unique<Timer>());
     addWidget(std::make_unique<System>());
     layout.setMode(Mode::Fixed);
 
