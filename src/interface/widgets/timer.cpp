@@ -45,7 +45,11 @@ Timer::Timer() : logPath(homeDirectory() + "/.ingpo/timer_log") {
 
 std::string Timer::title() const {return "Timer";}
 
-std::string Timer::hints() const {return "";};
+std::string Timer::hints() const {
+    if(!changingLength)
+        return "[space] pause  e edit  r reset";
+    return "esc cancel  enter submit";
+};
 
 void Timer::toggle() {
     if (state == TimerState::Running) {
