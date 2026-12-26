@@ -109,6 +109,12 @@ read as local time.
 | `g` / `G` or `Home` / `End` | Go to the top / bottom |
 | `r` | Download and reread now |
 
+## Timer
+
+Finished timers are listed under the bar, newest first. The log is kept in
+`~/.ingpo/timer_log`, one timer per line: the Unix time it finished, then its
+length in seconds. Delete the file to clear the log.
+
 ## System
 Shows basic system info, read from `/proc` and `/sys` every 30 seconds:
 
